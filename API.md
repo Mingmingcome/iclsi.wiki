@@ -56,7 +56,12 @@
 #### 响应数据模板
 `{  
   "login":0    
-}` 
+}`  
+`{
+ "login":1,
+ "token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHQiOjE0OTQ0MjkwNDYyMDIsInVpZCI6ImFkbWluIiwiaWF0IjoxNDk0NDI1NDQ2MjAyfQ.qZqRKs-a3Y9gACCXr4U0Cwh0XvC2Ul_ZJ19LTlPG7JM"
+}`
+
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
