@@ -273,6 +273,41 @@
 |time|true|Timestamp|操作时间戳
 |state|true|int|0 = 关锁，1 = 开锁
 
+### Function AddUserClock(添加云锁用户)
+#### Interface function
+>addUserClock
+>添加云锁用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/put
+>(remote)http://17019c8l56.iask.in/web/userClock/put
+#### 提交数据格式
+>Content-Type:application/json;charset=utf-8;
+#### HTTP请求方式
+>POST
+#### 请求JSON模板
+`{  
+  "clockId":1,  
+  "userId":4,   
+  "authority":1  
+}`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+|userId|true|long|用户ID
+|authority|true|byte|权限标识
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:添加云锁用户失败 true:添加云锁用户成功
+
 ### Function PasswordModification(修改云锁密码)
 #### Interface function
 >passwordModification
@@ -305,7 +340,6 @@
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |success|true|boolean|false:修改密码失败 true:修改密码成功
-
 
 
 
