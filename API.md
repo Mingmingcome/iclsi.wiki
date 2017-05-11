@@ -229,6 +229,49 @@
 |:----|:----|:----|:----
 |success|true|boolean|false:上锁失败 true:上锁成功
 
+### Function ClockRecord(开关锁记录)
+#### Interface function
+>clockRecord
+>通过clockId查询云锁开关锁记录
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/clockRecord/{clockId}/clockRecord
+>(remote)http://17019c8l56.iask.in/web/clockRecord/{clockId}/clockRecord
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clockRecord/1/clockRecord`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`[
+  {
+    "clockRecordId": 2,
+    "userId": 1,
+    "clockId": 1,
+    "time": 1494493181000,
+    "state": 1
+  },
+  {
+    "clockRecordId": 3,
+    "userId": 1,
+    "clockId": 1,
+    "time": 1494493548000,
+    "state": 1
+  }  
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockRecordId|true|int|云锁开关记录ID
+|clockId|true|long|云锁ID
+|userId|true|long|用户ID
+|time|true|Timestamp|操作时间戳
+|state|true|int|0 = 关锁，1 = 开锁
 
 
 
