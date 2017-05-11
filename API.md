@@ -1,5 +1,5 @@
 # Welcome to the iclsi wiki!
-### Function register
+### Function register(注册)
 #### Interface function
 >register
 #### Request URL
@@ -30,7 +30,7 @@
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |register|true|int|-1:已注册 0:注册不成功 1:注册成功
-### Function login
+### Function login(登录)
 #### Interface function
 >login
 #### Request URL
@@ -69,7 +69,7 @@
 |:----|:----|:----|:----
 |register|true|int|-1:用户不存在 0:登录不成功 1:登录成功  
 
-### Function lockRegister
+### Function lockRegister(锁注册)
 #### Interface function
 >register
 #### Request URL
@@ -100,6 +100,79 @@
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |register|true|int|-1:clock已经被注册过 0:clock注册不成功 1:clock注册成功
+
+### 锁查询
+#### Interface function
+>clockList
+>通过用户ID来查询其所拥有的锁
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{userId}/clockList
+>(remote)http://17019c8l56.iask.in/web/userClock/{userId}/clockList
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/userClock/1/clockList`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|userId|true|long|用户ID
+#### 响应数据格式
+>List<Clock>
+#### 响应数据模板
+`[
+  {
+    "password": "d104440e8384f29186167e6e1dd5c58b",
+    "authority": 0,
+    "clock_id": 1,
+    "state": 0
+  }
+]` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clock_id|true|long|云锁ID
+|authority|true|int|权限
+|password|true|String|锁密码
+|state|true|int|云锁状态
+
+### 锁相关联的用户查询
+#### Interface function
+>clockList
+>通过云锁ID来查询相关联的用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/userList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/userList
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/userClock/1/userList`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>List<User>
+#### 响应数据模板
+`[
+  {
+    "password": "a58bff9259f084eca5b81cd8ae4b7425",
+    "user_id": 1,
+    "authority": 0,
+    "email": "390@qq.com"
+  }
+]` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|user_id|true|long|用户ID
+|authority|true|int|权限
+|password|true|String|用户密码
+|state|true|int|云锁状态
+
+
+
 
 
 
