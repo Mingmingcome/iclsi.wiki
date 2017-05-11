@@ -101,7 +101,7 @@
 |:----|:----|:----|:----
 |register|true|int|-1:clock已经被注册过 0:clock注册不成功 1:clock注册成功
 
-### 锁查询
+### Function 锁查询
 #### Interface function
 >clockList
 >通过用户ID来查询其所拥有的锁
@@ -136,7 +136,7 @@
 |password|true|String|锁密码
 |state|true|int|云锁状态
 
-### 锁相关联的用户查询
+### Function 锁相关联的用户查询
 #### Interface function
 >clockList
 >通过云锁ID来查询相关联的用户
