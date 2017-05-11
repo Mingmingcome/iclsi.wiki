@@ -67,7 +67,9 @@
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
-|register|true|int|-1:用户不存在 0:登录不成功 1:登录成功  
+|login|true|int|-1:用户不存在 0:登录不成功 1:登录成功  
+|userId|true|long|用户ID 
+|token|true|String|token
 
 ### Function lockRegister(锁注册)
 #### Interface function
