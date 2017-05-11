@@ -1,5 +1,5 @@
 # Welcome to the iclsi wiki!
-### Function register(注册)
+### Function register(用户注册)
 #### Interface function
 >register
 #### Request URL
@@ -30,7 +30,7 @@
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |register|true|int|-1:已注册 0:注册不成功 1:注册成功
-### Function login(登录)
+### Function login(用户登录)
 #### Interface function
 >login
 #### Request URL
@@ -71,7 +71,7 @@
 |userId|true|long|用户ID 
 |token|true|String|token
 
-### Function lockRegister(锁注册)
+### Function lockRegister(云锁注册)
 #### Interface function
 >register
 #### Request URL
@@ -103,7 +103,7 @@
 |:----|:----|:----|:----
 |register|true|int|-1:clock已经被注册过 0:clock注册不成功 1:clock注册成功
 
-### Function 锁查询
+### Function 云锁查询
 #### Interface function
 >clockList
 >通过用户ID来查询其所拥有的锁
@@ -138,7 +138,7 @@
 |password|true|String|锁密码
 |state|true|int|云锁状态
 
-### Function 锁相关联的用户查询
+### Function 云锁相关联的用户查询
 #### Interface function
 >clockList
 >通过云锁ID来查询相关联的用户
