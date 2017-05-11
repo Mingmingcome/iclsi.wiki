@@ -173,6 +173,65 @@
 |password|true|String|用户密码
 |state|true|int|云锁状态
 
+### Function openClock(开锁)
+#### Interface function
+>open
+>开锁并记录开锁记录
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/clock/{clockId}/{userId}/open
+>(remote)http://17019c8l56.iask.in/web/clock/{clockId}/{userId}/open
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clock/1/1/open`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+|userId|true|long|用户ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:开锁失败 true:开锁成功
+
+### Function closeClock(开锁)
+#### Interface function
+>close
+>上锁并记录上锁记录
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/clock/{clockId}/{userId}/close
+>(remote)http://17019c8l56.iask.in/web/clock/{clockId}/{userId}/close
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clock/1/1/close`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+|userId|true|long|用户ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:上锁失败 true:上锁成功
+
+
+
+
 
 
 
