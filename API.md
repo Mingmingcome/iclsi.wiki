@@ -201,7 +201,7 @@
 |:----|:----|:----|:----
 |success|true|boolean|false:开锁失败 true:开锁成功
 
-### Function closeClock(开锁)
+### Function closeClock(上锁)
 #### Interface function
 >close
 >上锁并记录上锁记录
