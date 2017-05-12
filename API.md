@@ -404,3 +404,29 @@
 |:----|:----|:----|:----
 |success|true|boolean|false:删除云锁用户失败 true:删除云锁用户成功
 
+### Function deleteClock(删除云锁)
+#### Interface function
+>delete
+>删除云锁
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/delete
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/delete
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clock/1/close`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:删除云锁失败 true:删除云锁成功
