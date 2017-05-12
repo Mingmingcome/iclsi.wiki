@@ -229,7 +229,7 @@
 |:----|:----|:----|:----
 |success|true|boolean|false:上锁失败 true:上锁成功
 
-### Function ClockRecord(开关锁记录)
+### Function ClockRecord(查询开关锁记录)
 #### Interface function
 >clockRecord
 >通过clockId查询云锁开关锁记录
@@ -386,7 +386,7 @@
 #### HTTP请求方式
 >GET
 #### 请求模板
-`http://localhost:8080/iclsi/web/clock/1/4/close`
+`http://localhost:8080/iclsi/web/userClock/1/4/delete`
 #### 请求参数说明
 
 |参数|必选|类型|说明
@@ -414,7 +414,7 @@
 #### HTTP请求方式
 >GET
 #### 请求模板
-`http://localhost:8080/iclsi/web/clock/1/close`
+`http://localhost:8080/iclsi/web/userClock/1/delete`
 #### 请求参数说明
 
 |参数|必选|类型|说明
@@ -430,3 +430,57 @@
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |success|true|boolean|false:删除云锁失败 true:删除云锁成功
+
+### Function deleteClockRecord1(删除云锁开关记录1)
+#### Interface function
+>delete1
+>根据clockId删除云锁开关记录
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/clockRecord/{clockId}/delete1
+>(remote)http://17019c8l56.iask.in/web/clockRecord/{clockId}/delete1
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clockRecord/1/delete1`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:删除云锁开关记录失败 true:删除云锁开关记录成功
+
+### Function deleteClockRecord2(删除云锁开关记录2)
+#### Interface function
+>delete2
+>根据clockRecordId删除云锁开关记录
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/clockRecord/{clockRecordId}/delete2
+>(remote)http://17019c8l56.iask.in/web/clockRecord/{clockRecordId}/delete2
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clockRecord/1/delete2`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockRecordId|true|long|云锁开关记录表ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:删除云锁开关记录失败 true:删除云锁开关记录成功
