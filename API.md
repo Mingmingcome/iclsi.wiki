@@ -376,5 +376,31 @@
 |:----|:----|:----|:----
 |success|true|boolean|false:修改云锁用户权限失败 true:修改云锁用户权限成功
 
+### Function deleteUserClock(删除云锁用户)
+#### Interface function
+>delete
+>删除云锁用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/delete
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/delete
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/clock/1/4/close`
+#### 请求参数说明
 
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+|userId|true|long|用户ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:删除云锁用户失败 true:删除云锁用户成功
 
