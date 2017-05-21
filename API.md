@@ -103,10 +103,10 @@
 |:----|:----|:----|:----
 |register|true|int|-1:clock已经被注册过 0:clock注册不成功 1:clock注册成功
 
-### Function 云锁查询
+### Function 查询用户云锁
 #### Interface function
 >clockList
->通过用户ID来查询其所拥有的锁
+>通过用户ID来查询相关联的全部云锁
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/userClock/{userId}/clockList
 >(remote)http://17019c8l56.iask.in/web/userClock/{userId}/clockList
@@ -138,17 +138,52 @@
 |password|true|String|锁密码
 |state|true|int|云锁状态
 
-### Function 云锁相关联的用户查询
+### Function 查询用户云锁
 #### Interface function
 >clockList
->通过云锁ID来查询相关联的用户
+>通过用户ID来查询相关联的全部云锁
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{clockId}/userList
->(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/userList
+>(local)http://localhost:8080/iclsi/web/userClock/{userId}/clockList
+>(remote)http://17019c8l56.iask.in/web/userClock/{userId}/clockList
 #### HTTP请求方式
 >GET
 #### 请求模板
-`http://localhost:8080/iclsi/web/userClock/1/userList`
+`http://localhost:8080/iclsi/web/userClock/1/clockList`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|userId|true|long|用户ID
+#### 响应数据格式
+>List<Clock>
+#### 响应数据模板
+`[
+  {
+    "password": "d104440e8384f29186167e6e1dd5c58b",
+    "authority": 0,
+    "clock_id": 1,
+    "state": 0
+  }
+]` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clock_id|true|long|云锁ID
+|authority|true|int|权限
+|password|true|String|锁密码
+|state|true|int|云锁状态
+
+### Function 查询云锁某权限用户
+#### Interface function
+>userList
+>通过云锁ID和权限(authority)来查询相关联的用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{authority}/userList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{authority}/userList
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/userClock/1/1/userList`
 #### 请求参数说明
 
 |参数|必选|类型|说明
@@ -161,7 +196,77 @@
   {
     "password": "a58bff9259f084eca5b81cd8ae4b7425",
     "user_id": 1,
-    "authority": 0,
+    "authority": 1,
+    "email": "390@qq.com"
+  }
+]` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|user_id|true|long|用户ID
+|authority|true|int|权限
+|password|true|String|用户密码
+|state|true|int|云锁状态
+
+### Function 查询云锁高级用户
+#### Interface function
+>vipUserList
+>通过云锁ID来查询相关联的高级用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/vipUserList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/vipUserList
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/userClock/1/vipUserList`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>List<User>
+#### 响应数据模板
+`[
+  {
+    "password": "a58bff9259f084eca5b81cd8ae4b7425",
+    "user_id": 1,
+    "authority": 1,
+    "email": "390@qq.com"
+  }
+]` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|user_id|true|long|用户ID
+|authority|true|int|权限
+|password|true|String|用户密码
+|state|true|int|云锁状态
+
+### Function 查询云锁普通用户
+#### Interface function
+>normalUserList
+>通过云锁ID来查询相关联的普通用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/normalUserList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/normalUserList
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/userClock/1/normalUserList`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>List<User>
+#### 响应数据模板
+`[
+  {
+    "password": "a58bff9259f084eca5b81cd8ae4b7425",
+    "user_id": 1,
+    "authority": 2,
     "email": "390@qq.com"
   }
 ]` 
@@ -273,10 +378,43 @@
 |time|true|Timestamp|操作时间戳
 |state|true|int|0 = 关锁，1 = 开锁
 
+### Function AddUserClock(申请云锁用户)
+#### Interface function
+>request
+>申请云锁用户(申请云锁用户默认权限是2即普通用户)
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/request
+>(remote)http://17019c8l56.iask.in/web/userClock/request
+#### 提交数据格式
+>Content-Type:application/json;charset=utf-8;
+#### HTTP请求方式
+>POST
+#### 请求JSON模板
+`{  
+  "clockId":1,  
+  "userId":4 
+}`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+|userId|true|long|用户ID
+#### 响应数据格式
+>application/json;charset=UTF-8
+#### 响应数据模板
+`{
+  "success": false
+}` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|success|true|boolean|false:申请云锁用户失败 true:申请云锁用户成功
+
 ### Function AddUserClock(添加云锁用户)
 #### Interface function
 >addUserClock
->添加云锁用户
+>添加云锁用户(添加云锁用户默认权限是1即高级用户)
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/userClock/put
 >(remote)http://17019c8l56.iask.in/web/userClock/put
@@ -287,8 +425,7 @@
 #### 请求JSON模板
 `{  
   "clockId":1,  
-  "userId":4,   
-  "authority":1  
+  "userId":4 
 }`
 #### 请求参数说明
 
@@ -296,7 +433,6 @@
 |:----|:----|:----|:----
 |clockId|true|long|云锁ID
 |userId|true|long|用户ID
-|authority|true|byte|权限标识
 #### 响应数据格式
 >application/json;charset=UTF-8
 #### 响应数据模板
@@ -484,3 +620,5 @@
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |success|true|boolean|false:删除云锁开关记录失败 true:删除云锁开关记录成功
+
+
