@@ -124,9 +124,8 @@
 #### 响应数据模板
 `[
   {
-    "password": "d104440e8384f29186167e6e1dd5c58b",
-    "authority": 0,
-    "clock_id": 1,
+    "password": "12aaf1029b2ba052419cabae94775622",
+    "clock_id": 121,
     "state": 0
   }
 ]` 
@@ -162,7 +161,6 @@
   {
     "password": "a58bff9259f084eca5b81cd8ae4b7425",
     "user_id": 1,
-    "authority": 1,
     "email": "390@qq.com"
   }
 ]` 
@@ -197,7 +195,6 @@
   {
     "password": "a58bff9259f084eca5b81cd8ae4b7425",
     "user_id": 1,
-    "authority": 1,
     "email": "390@qq.com"
   }
 ]` 
@@ -232,7 +229,6 @@
   {
     "password": "a58bff9259f084eca5b81cd8ae4b7425",
     "user_id": 1,
-    "authority": 2,
     "email": "390@qq.com"
   }
 ]` 
