@@ -138,40 +138,6 @@
 |password|true|String|锁密码
 |state|true|int|云锁状态
 
-### Function 查询用户云锁
-#### Interface function
->clockList
->通过用户ID来查询相关联的全部云锁
-#### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{userId}/clockList
->(remote)http://17019c8l56.iask.in/web/userClock/{userId}/clockList
-#### HTTP请求方式
->GET
-#### 请求模板
-`http://localhost:8080/iclsi/web/userClock/1/clockList`
-#### 请求参数说明
-
-|参数|必选|类型|说明
-|:----|:----|:----|:----
-|userId|true|long|用户ID
-#### 响应数据格式
->List<Clock>
-#### 响应数据模板
-`[
-  {
-    "password": "d104440e8384f29186167e6e1dd5c58b",
-    "authority": 0,
-    "clock_id": 1,
-    "state": 0
-  }
-]` 
-#### 响应参数说明
-|参数|必选|类型|说明
-|:----|:----|:----|:----
-|clock_id|true|long|云锁ID
-|authority|true|int|权限
-|password|true|String|锁密码
-|state|true|int|云锁状态
 
 ### Function 查询云锁某权限用户
 #### Interface function
