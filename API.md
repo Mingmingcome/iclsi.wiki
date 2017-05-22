@@ -75,8 +75,8 @@
 #### Interface function
 >register
 #### Request URL
->(local)http://localhost:8080/iclsi/web/clock/register  
->(remote)http://17019c8l56.iask.in/web/clock/register
+>(local)http://localhost:8080/iclsi/web/clock/{userId}/register  
+>(remote)http://17019c8l56.iask.in/web/clock/{userId}/register
 #### 提交数据格式
 >Content-Type:application/json;
 #### HTTP请求方式
