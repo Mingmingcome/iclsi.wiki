@@ -124,8 +124,15 @@
 #### 响应数据模板
 `[
   {
-    "password": "12aaf1029b2ba052419cabae94775622",
-    "clock_id": 121,
+    "user_id": 40,
+    "authority": 0,
+    "clock_id": 123456,
+    "state": 0
+  },
+  {
+    "user_id": 40,
+    "authority": 0,
+    "clock_id": 123456789567656,
     "state": 0
   }
 ]` 
@@ -137,6 +144,46 @@
 |password|true|String|锁密码
 |state|true|int|云锁状态
 
+### Function 查询云锁某权限用户
+#### Interface function
+>userList
+>通过云锁ID来查询相关联的全部用户
+#### Request URL
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/userList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/userList
+#### HTTP请求方式
+>GET
+#### 请求模板
+`http://localhost:8080/iclsi/web/userClock/121/userList`
+#### 请求参数说明
+
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|clockId|true|long|云锁ID
+#### 响应数据格式
+>List<User>
+#### 响应数据模板
+`[
+  {
+    "user_id": 3,
+    "authority": 2,
+    "clock_id": 121,
+    "email": "33@qq.com"
+  },
+  {
+    "user_id": 4,
+    "authority": 1,
+    "clock_id": 121,
+    "name": "name",
+    "email": "333@qq.com"
+  }
+]` 
+#### 响应参数说明
+|参数|必选|类型|说明
+|:----|:----|:----|:----
+|user_id|true|long|用户ID
+|authority|true|int|权限
+|state|true|int|云锁状态
 
 ### Function 查询云锁某权限用户
 #### Interface function
