@@ -144,7 +144,7 @@
 |password|true|String|锁密码
 |state|true|int|云锁状态
 
-### Function 查询云锁某权限用户
+### Function 查询云锁全部用户
 #### Interface function
 >userList
 >通过云锁ID来查询相关联的全部用户
