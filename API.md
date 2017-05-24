@@ -149,8 +149,8 @@
 >userList
 >通过云锁ID来查询相关联的全部用户
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{clockId}/userList
->(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/userList
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/userList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/userList
 #### HTTP请求方式
 >GET
 #### 请求模板
@@ -178,45 +178,14 @@
     "email": "333@qq.com"
   }
 ]` 
-#### 响应参数说明
-|参数|必选|类型|说明
-|:----|:----|:----|:----
-|user_id|true|long|用户ID
-|authority|true|int|权限
-|state|true|int|云锁状态
-
-### Function 查询云锁某权限用户
-#### Interface function
->userList
->通过云锁ID和权限(authority)来查询相关联的用户
-#### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{authority}/userList
->(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{authority}/userList
-#### HTTP请求方式
->GET
-#### 请求模板
-`http://localhost:8080/iclsi/web/userClock/1/1/userList`
-#### 请求参数说明
-
-|参数|必选|类型|说明
-|:----|:----|:----|:----
-|clockId|true|long|云锁ID
-#### 响应数据格式
->List<User>
-#### 响应数据模板
 `[
-  {
-    "password": "a58bff9259f084eca5b81cd8ae4b7425",
-    "user_id": 1,
-    "email": "390@qq.com"
-  }
-]` 
+  "权限不足，请及时充值！"
+]`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |user_id|true|long|用户ID
 |authority|true|int|权限
-|password|true|String|用户密码
 |state|true|int|云锁状态
 
 ### Function 查询云锁高级用户
@@ -224,8 +193,8 @@
 >vipUserList
 >通过云锁ID来查询相关联的高级用户
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{clockId}/vipUserList
->(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/vipUserList
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/vipUserList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/vipUserList
 #### HTTP请求方式
 >GET
 #### 请求模板
@@ -245,6 +214,9 @@
     "email": "390@qq.com"
   }
 ]` 
+`[
+  "权限不足，请及时充值！"
+]`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -258,8 +230,8 @@
 >normalUserList
 >通过云锁ID来查询相关联的普通用户
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{clockId}/normalUserList
->(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/normalUserList
+>(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/normalUserList
+>(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/normalUserList
 #### HTTP请求方式
 >GET
 #### 请求模板
@@ -279,6 +251,9 @@
     "email": "390@qq.com"
   }
 ]` 
+`[
+  "权限不足，请及时充值！"
+]`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -310,6 +285,9 @@
 `{
   "success": false
 }` 
+`{
+  "success": "权限不足，请及时充值！"
+}`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -347,13 +325,14 @@
 #### Interface function
 >clockRecord
 >通过clockId查询云锁开关锁记录
+>URL上的userId是管理员的用户Id
 #### Request URL
->(local)http://localhost:8080/iclsi/web/clockRecord/{clockId}/clockRecord
->(remote)http://17019c8l56.iask.in/web/clockRecord/{clockId}/clockRecord
+>(local)http://localhost:8080/iclsi/web/clockRecord/{clockId}/{userId}/clockRecord
+>(remote)http://17019c8l56.iask.in/web/clockRecord/{clockId}/{userId}/clockRecord
 #### HTTP请求方式
 >GET
 #### 请求模板
-`http://localhost:8080/iclsi/web/clockRecord/1/clockRecord`
+`http://localhost:8080/iclsi/web/clockRecord/1/1/clockRecord`
 #### 请求参数说明
 
 |参数|必选|类型|说明
@@ -378,6 +357,9 @@
     "state": 1
   }  
 }` 
+`[
+  "权限不足，请及时充值！"
+]`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -424,9 +406,10 @@
 #### Interface function
 >addUserClock
 >添加云锁用户(添加云锁用户默认权限是1即高级用户)
+>URL上的userId是管理员的用户Id
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/put
->(remote)http://17019c8l56.iask.in/web/userClock/put
+>(local)http://localhost:8080/iclsi/web/userClock/{userId}/put
+>(remote)http://17019c8l56.iask.in/web/userClock/{userId}/put
 #### 提交数据格式
 >Content-Type:application/json;charset=utf-8;
 #### HTTP请求方式
@@ -448,6 +431,9 @@
 `{
   "success": false
 }` 
+`{
+  "success": "权限不足，请及时充值！"
+}`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -490,9 +476,10 @@
 #### Interface function
 >authority
 >修改云锁用户权限
+>URL中的userId是管理员的ID
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/authority
->(remote)http://17019c8l56.iask.in/web/userClock/authority
+>(local)http://localhost:8080/iclsi/web/userClock/{userId}/authority
+>(remote)http://17019c8l56.iask.in/web/userClock/{userId}/authority
 #### 提交数据格式
 >Content-Type:application/json;charset=utf-8;
 #### HTTP请求方式
@@ -503,6 +490,9 @@
   "userId":4,   
   "authority":1  
 }`
+`[
+  权限不足，请及时充值！"
+]`
 #### 请求参数说明
 
 |参数|必选|类型|说明
@@ -525,15 +515,19 @@
 #### Interface function
 >delete
 >删除云锁用户
+>URL中的userId是管理员的ID
 #### Request URL
->(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/delete
->(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/delete
+>(local)http://localhost:8080/iclsi/web/userClock/{userId}/delete
+>(remote)http://17019c8l56.iask.in/web/userClock/{userId}/delete
 #### HTTP请求方式
->GET
+>POST
 #### 请求模板
-`http://localhost:8080/iclsi/web/userClock/1/4/delete`
+`http://localhost:8080/iclsi/web/userClock/4/delete`
 #### 请求参数说明
-
+`{  
+  "clockId":1,  
+  "userId":4,   
+}`
 |参数|必选|类型|说明
 |:----|:----|:----|:----
 |clockId|true|long|云锁ID
@@ -543,7 +537,10 @@
 #### 响应数据模板
 `{
   "success": false
-}` 
+}`
+`{
+  "success": "权限不足，请及时充值！"
+}`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -580,9 +577,10 @@
 #### Interface function
 >delete1
 >根据clockId删除云锁开关记录
+>URL上的userId是管理员的用户Id
 #### Request URL
->(local)http://localhost:8080/iclsi/web/clockRecord/{clockId}/delete1
->(remote)http://17019c8l56.iask.in/web/clockRecord/{clockId}/delete1
+>(local)http://localhost:8080/iclsi/web/clockRecord/{clockId}/{userId}/delete1
+>(remote)http://17019c8l56.iask.in/web/clockRecord/{clockId}/{userId}/delete1
 #### HTTP请求方式
 >GET
 #### 请求模板
@@ -598,6 +596,9 @@
 `{
   "success": false
 }` 
+`{
+  "success": "权限不足，请及时充值！"
+}`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
@@ -607,9 +608,10 @@
 #### Interface function
 >delete2
 >根据clockRecordId删除云锁开关记录
+>URL上的userId是管理员的用户Id
 #### Request URL
->(local)http://localhost:8080/iclsi/web/clockRecord/{clockRecordId}/delete2
->(remote)http://17019c8l56.iask.in/web/clockRecord/{clockRecordId}/delete2
+>(local)http://localhost:8080/iclsi/web/clockRecord/{clockRecordId}/{clockId}/{userId}/delete2
+>(remote)http://17019c8l56.iask.in/web/clockRecord/{clockRecordId}/{clockId}/{userId}delete2
 #### HTTP请求方式
 >GET
 #### 请求模板
@@ -625,6 +627,9 @@
 `{
   "success": false
 }` 
+`{
+  "success": "权限不足，请及时充值！"
+}`
 #### 响应参数说明
 |参数|必选|类型|说明
 |:----|:----|:----|:----
