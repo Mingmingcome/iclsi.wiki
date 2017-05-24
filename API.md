@@ -147,7 +147,8 @@
 ### Function 查询云锁全部用户
 #### Interface function
 >userList
->通过云锁ID来查询相关联的全部用户
+>通过云锁ID来查询相关联的全部用户  
+>URL上的userId是管理员的用户Id
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/userList
 >(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/userList
@@ -192,6 +193,7 @@
 #### Interface function
 >vipUserList
 >通过云锁ID来查询相关联的高级用户
+>URL上的userId是管理员的用户Id
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/vipUserList
 >(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/vipUserList
@@ -228,7 +230,8 @@
 ### Function 查询云锁普通用户
 #### Interface function
 >normalUserList
->通过云锁ID来查询相关联的普通用户
+>通过云锁ID来查询相关联的普通用户  
+>URL上的userId是管理员的用户Id
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/userClock/{clockId}/{userId}/normalUserList
 >(remote)http://17019c8l56.iask.in/web/userClock/{clockId}/{userId}/normalUserList
@@ -265,7 +268,8 @@
 ### Function openClock(开锁)
 #### Interface function
 >open
->开锁并记录开锁记录
+>开锁并记录开锁记录  
+>URL上的userId是管理员的用户Id
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/clock/{clockId}/{userId}/open
 >(remote)http://17019c8l56.iask.in/web/clock/{clockId}/{userId}/open
@@ -296,7 +300,8 @@
 ### Function closeClock(上锁)
 #### Interface function
 >close
->上锁并记录上锁记录
+>上锁并记录上锁记录  
+>URL上的userId是管理员的用户Id
 #### Request URL
 >(local)http://localhost:8080/iclsi/web/clock/{clockId}/{userId}/close
 >(remote)http://17019c8l56.iask.in/web/clock/{clockId}/{userId}/close
